@@ -1,0 +1,25 @@
+{
+  "title": "Scope- and Conflict-Aware Semantic Crosswalks for Cybersecurity Requirements: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Typed semantic crosswalk calculus, 4,096-tuple enumeration, 30,000-case simulation logs, and V2 vector figure studio.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "semantic-crosswalk",
+    "cybersecurity-requirements",
+    "formal-semantics",
+    "compliance",
+    "reproducibility"
+  ],
+  "creators": [
+    {
+      "name": "Nguyen, Minh Tuan",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    },
+    {
+      "name": "Bui, Phi Hung",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    }
+  ]
+}

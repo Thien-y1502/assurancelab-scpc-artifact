@@ -1,0 +1,9 @@
+panel,key,v1,v2
+ablation,Complete SCPC,0,0.0
+ablation,Scope disabled,4525,15.08
+ablation,Conflict disabled,6002,20.01
+neg_control,SCPC,100.00,
+neg_control,Strict exact,100.00,
+neg_control,Ontology rule,0.00,
+neg_control,Keyword match,0.00,
+neg_control,Untyped crosswalk,0.00,

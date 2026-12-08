@@ -1,0 +1,67 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiAmber}{HTML}{E69F00}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiSlate}{HTML}{4A5568}
+
+\definecolor{fillBlue}{HTML}{EEF5FB}
+\definecolor{fillGreen}{HTML}{ECF7F3}
+\definecolor{fillVerm}{HTML}{FDF3EC}
+\definecolor{fillAmber}{HTML}{FEF8EC}
+\definecolor{fillPurple}{HTML}{FAF0F6}
+\definecolor{fillSlate}{HTML}{F4F6F8}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=Latex,
+    font=\rmfamily\fontsize{10}{12}\selectfont,
+    dec/.style={
+        draw=oiBlue, thick, diamond, aspect=2.1, fill=fillBlue,
+        inner xsep=3pt, inner ysep=2pt, align=center, minimum width=2.8cm
+    },
+    term/.style={
+        draw=#1, thick, rounded corners=3pt, fill=white,
+        minimum width=5.6cm, minimum height=0.88cm, align=center, inner sep=4pt
+    },
+    flow/.style={->, thick, line width=1.1pt},
+    lbl/.style={font=\rmfamily\fontsize{9.5}{11}\selectfont, fill=white, inner sep=1.5pt}
+]
+
+\node[dec] (c) at (0, 7.6) {$c = 1$?};
+\node[dec] (s) at (0, 5.7) {$s = 1$?};
+\node[dec] (eq) at (0, 3.8) {$A = B$?};
+\node[dec] (sub) at (0, 1.9) {$A \subsetneq B$?};
+\node[dec] (ov) at (0, 0.0) {$A \cap B \neq \varnothing$?};
+
+\node[term=oiVerm, fill=fillVerm] (co) at (6.2, 7.6) {$\mathsf{conflicts}$ \quad (witness: \texttt{negated\_attribute})};
+\node[term=oiSlate, fill=fillSlate] (in1) at (6.2, 5.7) {$\mathsf{informative}$ \quad (witness: \texttt{scope\_mismatch})};
+\node[term=oiGreen, fill=fillGreen] (e) at (6.2, 3.8) {$\mathsf{equivalent}$ \quad (no non-equiv.\ witness $\bot$)};
+\node[term=oiBlue, fill=fillBlue] (re) at (6.2, 1.9) {$\mathsf{refines}$ \quad (witness: $B \setminus A$)};
+\node[term=oiAmber, fill=fillAmber] (o) at (6.2, 0.0) {$\mathsf{overlap}$ \quad (witness: $A \setminus B$)};
+\node[term=oiPurple, fill=fillPurple] (last) at (0, -1.9) {$\mathsf{informative}$ \quad (\texttt{no\_relation})};
+
+% Strict Horizontal & Vertical Routing
+\draw[flow, oiVerm] (c.east) -- node[lbl, above] {yes} (co.west);
+\draw[flow, oiBlue] (c.south) -- node[lbl, left] {no} (s.north);
+
+\draw[flow, oiSlate] (s.east) -- node[lbl, above] {no} (in1.west);
+\draw[flow, oiBlue] (s.south) -- node[lbl, left] {yes} (eq.north);
+
+\draw[flow, oiGreen] (eq.east) -- node[lbl, above] {yes} (e.west);
+\draw[flow, oiBlue] (eq.south) -- node[lbl, left] {no} (sub.north);
+
+\draw[flow, oiBlue] (sub.east) -- node[lbl, above] {yes} (re.west);
+\draw[flow, oiBlue] (sub.south) -- node[lbl, left] {no} (ov.north);
+
+\draw[flow, oiAmber!90!black] (ov.east) -- node[lbl, above] {yes} (o.west);
+\draw[flow, oiPurple] (ov.south) -- node[lbl, left] {no} (last.north);
+
+\end{tikzpicture}
+\end{document}

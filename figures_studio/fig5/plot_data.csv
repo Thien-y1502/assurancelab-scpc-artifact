@@ -1,0 +1,11 @@
+panel,key,sparse,base,dense
+method_density,SCPC,66.8400,79.4400,83.4400
+method_density,Strict exact,19.5200,22.0300,26.5000
+method_density,Ontology rule,81.9700,94.8500,98.1500
+method_density,Keyword match,81.9700,94.8500,98.1500
+method_density,Untyped crosswalk,81.9700,94.8500,98.1500
+seed_density,101,67.0500,80.3500,82.9500
+seed_density,211,66.7500,78.6000,84.8500
+seed_density,307,66.7500,79.2500,83.3000
+seed_density,401,66.9500,79.4000,82.7500
+seed_density,503,66.7000,79.6000,83.3500

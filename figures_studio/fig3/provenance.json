@@ -1,0 +1,28 @@
+{
+  "stem": "fig3",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:30:19.620812+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig3.pdf",
+      "sha256": "41411c0bf0d7c90344d8a7b6e18e8bbe68293429c89ffb5316aa1350514b1856"
+    },
+    "svg": {
+      "file": "fig3.svg",
+      "sha256": "631400aeacaf82f68f459601beb2d4c4a21922d8554a2f5dd3df95692d05f3a6"
+    },
+    "png": {
+      "file": "fig3.png",
+      "sha256": "38e3ca90a201f3605175d8d68cb2eb7909c607e088d2559425cc8c29ec07dc30"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "3b3fcdd24854bfb8b38cc133fd1a2981d03b605026ee07e606626be425ee434e"
+    }
+  ],
+  "notes": "V2 IEEE STIX figure unifying coverage-error Pareto, correct coverage, and false-equivalence anatomy."
+}

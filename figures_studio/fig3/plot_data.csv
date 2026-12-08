@@ -1,0 +1,9 @@
+panel,method,v1,v2,v3,v4
+pareto_cov,SCPC,76.5733,0.0000,76.5733,100.0000
+pareto_cov,Strict exact,22.6833,0.0000,22.6833,46.1100
+pareto_cov,Ontology rule,91.6567,31.1167,60.5400,68.8833
+pareto_cov,Keyword match,91.6567,43.0433,38.6667,47.0100
+pareto_cov,Untyped crosswalk,91.6567,68.9733,22.6833,31.0267
+anatomy,Ontology rule,0,4810,4525,0
+anatomy,Keyword match,2371,15,4525,6002
+anatomy,Untyped crosswalk,5355,4810,4525,6002

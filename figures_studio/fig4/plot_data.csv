@@ -1,0 +1,6 @@
+panel,group,equivalent,refines,overlap,conflicts,informative
+regime_mix,Sparse,19.5200,21.1000,5.3700,20.8500,33.1600
+regime_mix,Base,22.0300,19.0100,19.1500,19.2500,20.5600
+regime_mix,Dense,26.5000,13.4400,23.5800,19.9200,16.5600
+enum_vs_sim,"Uniform Enum. (N=4,096)",0.7812,5.1514,13.9160,50.0000,30.1514
+enum_vs_sim,"Simulated (N=30,000)",22.6833,17.8500,16.0333,20.0067,23.4267
