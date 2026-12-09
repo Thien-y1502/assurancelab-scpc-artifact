@@ -74,7 +74,7 @@ ax1.bar(xb + wb, fer10, width=wb, color=OI["vermilion"], edgecolor="#2C3E50", li
 
 ax1.text(0, 102.5, "100%", ha="center", va="bottom", fontsize=8.6, fontweight="bold")
 ax1.text(0 + wb, 2.5, "0%", ha="center", va="bottom", fontsize=8.6, fontweight="bold")
-ax1.text(1 - wb - 0.03, 19.5, "17.5%", ha="center", va="bottom", fontsize=8.6, fontweight="bold")
+ax1.text(1 - wb + 0.06, 20.0, "17.5%", ha="right", va="bottom", fontsize=8.6, fontweight="bold")
 
 ax1.set_xticks(xb)
 ax1.set_xticklabels(m_lbls_b, fontsize=8.6)
