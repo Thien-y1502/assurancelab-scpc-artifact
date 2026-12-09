@@ -1,55 +1,18 @@
-# AssuranceLab SCPC v2 artifact
+# Scope- and Conflict-Aware Semantic Crosswalks for Cybersecurity Requirements
 
-Reproducibility repository for the **Proof-Carrying Semantic Crosswalk
-(SCPC)** independent-holdout simulation v2.
+**Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-SCPC evaluates typed semantic relations between versioned control statements.
-It returns a decision together with an explicit witness instead of treating
-keyword overlap as equivalence.
+Typed semantic crosswalk calculus, 4096-tuple and k=7 scaling enumeration, guard-noise sweeps, and V2 vector figures
 
-## What is included
+## Repository Structure
 
-- `SCPC/EXPERIMENT_CONTRACT_V2.json` — frozen seeds, density regimes and metrics.
-- `SCPC/run_scpc_v2.py` — deterministic local runner.
-- `SCPC/results.json` — executed v2 result and claim boundary.
-- `SCPC/raw_cases_v2.jsonl` — generated evidence rows.
-- `SCPC/BASELINES.md`, `SCPC/THEORY_BOUNDARY.md`, `SCPC/REDTEAM.md` — baseline,
-  proof and adversarial-review records.
-- `src/assurance_lab/` — source snapshot used by the runner.
-- `SCPC/Dockerfile` — network-disabled container replay.
-- `MANIFEST.sha256` — file-integrity manifest.
+- `experiments/` — Executable simulation, statistical analysis, and verification scripts along with exact CSV/JSON result tables.
+- `reproducibility/` — Archived baseline verification scripts and preserved benchmark data records (when applicable).
+- `figures_studio/` — Standalone LaTeX/TikZ (`.tikz.tex`) and Python/Matplotlib (`script.py`, `q1_figure_kit.py`) figure generators with traceable `plot_data.csv`, `provenance.json`, PDF, SVG, and 600 DPI PNG outputs.
+- `requirements.txt` — Python dependencies required to execute reproducibility and plotting scripts.
+- `SHA256SUMS.txt` — Cryptographic integrity manifest for all archived files.
+- `CITATION.cff` & `.zenodo.json` — Structured citation and Zenodo archival metadata.
 
-## Reproduce locally
+## License & Scope
 
-Python 3.12 is the reference runtime and the runner has no third-party
-dependencies.
-
-```bash
-python SCPC/run_scpc_v2.py
-python -c "import json; print(json.load(open('SCPC/results.json'))['status'])"
-```
-
-Expected status: `PASS` with claim state `BOUNDED_SIMULATION_PASS`.
-
-## Reproduce in Docker
-
-```bash
-docker build --pull=false -f SCPC/Dockerfile -t assurancelab-scpc-artifact .
-docker run --rm --network none assurancelab-scpc-artifact
-```
-
-The v2 container replay is an execution/reproducibility check. It is not an
-enterprise conformity assessment or independent-host validation.
-
-## Scientific boundary
-
-The experiment uses five seeds and 5,000 generated cases plus a finite proof
-audit. It supports only the bounded synthetic semantic-classification claim.
-It does not establish official equivalence between standards, enterprise
-conformity, or a general theorem. See `SCPC/CLAIMS.md` before citing results.
-
-## License and citation
-
-Code and artifact metadata are released under Apache-2.0. Cite the associated
-paper only after the manuscript has been accepted; until then, use the commit
-and the manifest hash for reproducibility.
+Released under the [MIT License](LICENSE). This repository contains strictly the standalone academic code, benchmark data, and figure-generation pipelines required to reproduce the published manuscript results.

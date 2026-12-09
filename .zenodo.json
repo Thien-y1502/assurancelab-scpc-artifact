@@ -1,6 +1,6 @@
 {
   "title": "Scope- and Conflict-Aware Semantic Crosswalks for Cybersecurity Requirements: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Typed semantic crosswalk calculus, 4,096-tuple enumeration, 30,000-case simulation logs, and V2 vector figure studio.",
+  "description": "Typed semantic crosswalk calculus, 4096-tuple and k=7 scaling enumeration, guard-noise sweeps, and V2 vector figures",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",

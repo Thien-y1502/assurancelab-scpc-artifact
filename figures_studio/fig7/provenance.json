@@ -1,0 +1,28 @@
+{
+  "stem": "fig7",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-09T01:58:08.684213+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig7.pdf",
+      "sha256": "47245942f0a6edc4dba47d9a7c35371729ecb55924d98a86a020a7c572c9ce6c"
+    },
+    "svg": {
+      "file": "fig7.svg",
+      "sha256": "4c4adc8141fcbdb4d78ac54383afae4c1325f26cfd484971b3ad0a45a7fcfee7"
+    },
+    "png": {
+      "file": "fig7.png",
+      "sha256": "8a1551abf6a0668141107c863086e953237004da6525ad1435f12aceaf854118"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "scpc_noise_sweep.csv",
+      "sha256": "4f42ccce93d8e825c173eec0cdc67144e4e4bd297158bd517b8d83771f723119"
+    }
+  ],
+  "notes": "Upstream guard-noise FER sweep across 30,000 pairs per regime and 10-attribute cross-framework fixture evaluation."
+}
