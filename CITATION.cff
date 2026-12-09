@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite the accompanying manuscript and repository."
-title: "Scope- and Conflict-Aware Semantic Crosswalks for Cybersecurity Requirements — Reproducibility & Figure Artifact"
+title: "Scope- and Conflict-Aware Semantic Crosswalks for Cybersecurity Requirements: Typed Relations, Formal Properties, and Finite Verification — Reproducibility & Figure Artifact"
 version: "1.0.0"
 date-released: "2026-12-09"
 license: MIT

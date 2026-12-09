@@ -38,7 +38,7 @@ for i, b in enumerate(bars1):
 ax1.set_xticks(ax)
 ax1.set_xticklabels(["Complete\nSCPC", "Scope\ndisabled", "Conflict\ndisabled"])
 ax1.set_ylim(0, 7400)
-ax1.set_ylabel("False-equivalence count (N=30,000)")
+ax1.set_ylabel(r"False-equivalence count ($N = 30{,}000$)")
 ax1.set_title("(a) Guard-removal intervention")
 qk.style_axes(ax1)
 ax1.grid(axis="x", visible=False)

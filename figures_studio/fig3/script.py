@@ -25,17 +25,17 @@ prows = [r for r in rows if r["panel"] == "pareto_cov"]
 arows = [r for r in rows if r["panel"] == "anatomy"]
 
 fig, axes = plt.subplots(
-    1, 3, figsize=(9.9, 3.35), gridspec_kw={"width_ratios": [1.05, 1.05, 1.05]}, constrained_layout=True
+    1, 3, figsize=(8.2, 3.30), gridspec_kw={"width_ratios": [1.05, 1.05, 1.05]}, constrained_layout=True
 )
 
 # Panel (a): Coverage vs. False-Equivalence Trade-off
 ax1 = axes[0]
 styles = {
-    "SCPC": (OI["blue"], "s", 8.0),
-    "Strict exact": ("#475569", "o", 7.5),
-    "Ontology rule": (OI["gold"], "D", 7.5),
-    "Keyword match": (OI["orange"], "^", 7.8),
-    "Untyped crosswalk": (OI["purple"], "v", 7.8),
+    "SCPC": (OI["blue"], "s", 7.8),
+    "Strict exact": ("#475569", "o", 7.2),
+    "Ontology rule": (OI["gold"], "D", 7.2),
+    "Keyword match": (OI["orange"], "^", 7.5),
+    "Untyped crosswalk": (OI["purple"], "v", 7.5),
 }
 for r in prows:
     m = r["method"]
@@ -44,8 +44,8 @@ for r in prows:
     fer = float(r["v2"])
     ax1.plot(cov, fer, marker=mk, markersize=ms, color=c, markeredgecolor="#111827", markeredgewidth=0.5, linestyle="None", zorder=4)
 
-qk.ortho_callout(ax1, "SCPC\n(76.6%, 0.0%)", xy=(76.57, 0.0), xytext=(52.0, 14.0), color=OI["blue"], mode="vh", fontsize=8.5)
-qk.ortho_callout(ax1, "Strict exact\n(22.7%, 0.0%)", xy=(22.68, 0.0), xytext=(15.0, 26.0), color="#475569", mode="vh", fontsize=8.5)
+qk.add_clean_lateral_callout(ax1, xy=(76.57, 0.0), xytext=(56.0, 15.0), text="SCPC\n(76.6%, 0.0%)", color=OI["blue"], side="left", ha="center", shrinkB=6.0, fontsize=8.5)
+qk.add_clean_lateral_callout(ax1, xy=(22.68, 0.0), xytext=(39.0, 56.0), text="Strict exact\n(22.7%, 0.0%)", color="#475569", side="right", ha="center", shrinkB=6.0, fontsize=8.5)
 ax1.text(88.5, 31.1, "Ontology (31.1%)", ha="right", va="center", fontsize=8.5, color=OI["gold"])
 ax1.text(88.5, 43.0, "Keyword (43.0%)", ha="right", va="center", fontsize=8.5, color=OI["orange"])
 ax1.text(88.5, 69.0, "Untyped (69.0%)", ha="right", va="center", fontsize=8.5, color=OI["purple"])
@@ -64,17 +64,19 @@ raw_cov = np.array([float(r["v1"]) for r in prows])
 cor_cov = np.array([float(r["v3"]) for r in prows])
 err_cov = raw_cov - cor_cov
 
-ax2.bar(mx, cor_cov, width=0.58, color=OI["blue"], edgecolor="#222222", linewidth=0.5, label="Reference-consistent", zorder=3)
-ax2.bar(mx, err_cov, bottom=cor_cov, width=0.58, color=OI["orange"], edgecolor="#222222", linewidth=0.5, hatch="//", label="Mislabeled share", zorder=3)
+ax2.bar(mx, cor_cov, width=0.58, color=OI["blue"], edgecolor="#222222", linewidth=0.5, label="Ref.-consistent", zorder=3)
+ax2.bar(mx, err_cov, bottom=cor_cov, width=0.58, color=OI["vermilion"], edgecolor="#222222", linewidth=0.5, hatch="//", label="Mislabeled", zorder=3)
 for i in range(len(prows)):
-    ax2.text(i, raw_cov[i] + 1.8, f"{cor_cov[i]:.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=OI["blue"])
+    ax2.text(i, cor_cov[i] / 2.0, f"{cor_cov[i]:.1f}%", ha="center", va="center", fontsize=8.5, fontweight="bold", color="white", rotation=90)
 ax2.set_xticks(mx)
 ax2.set_xticklabels(["SCPC", "Exact", "Ontology", "Keyword", "Untyped"], rotation=26, ha="right", fontsize=8.5)
-ax2.set_ylim(0, 112)
-ax2.set_ylabel("Share of all 30,000 cases (%)")
+ax2.set_ylim(0, 108)
+ax2.set_yticks([0, 25, 50, 75, 100])
+ax2.set_ylabel("Share of 30,000 cases (%)")
 ax2.set_title("(b) Correct vs. raw coverage")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
+qk.place_panel_top_legend(ax2, ncol=2, title_above=True, fontsize=8.5, columnspacing=0.6, handlelength=1.4)
 
 # Panel (c): False-Equivalence Error Anatomy (3 permissive comparators)
 ax3 = axes[2]
@@ -84,22 +86,22 @@ v_ov = np.array([float(r["v2"]) / 1000.0 for r in arows])
 v_inf = np.array([float(r["v3"]) / 1000.0 for r in arows])
 v_con = np.array([float(r["v4"]) / 1000.0 for r in arows])
 
-ax3.bar(ax_idx, v_inf, width=0.55, color=OI["blue"], edgecolor="#222222", linewidth=0.5, label=r"Scope mismatch ($s=0$)", zorder=3)
-ax3.bar(ax_idx, v_con, bottom=v_inf, width=0.55, color=OI["orange"], edgecolor="#222222", linewidth=0.5, hatch="//", label=r"Conflicts ($c=1$)", zorder=3)
-ax3.bar(ax_idx, v_ov, bottom=v_inf + v_con, width=0.55, color=OI["gold"], edgecolor="#222222", linewidth=0.5, label="Actual overlap", zorder=3)
-ax3.bar(ax_idx, v_ref, bottom=v_inf + v_con + v_ov, width=0.55, color=OI["green"], edgecolor="#222222", linewidth=0.5, label="Actual refines", zorder=3)
+ax3.bar(ax_idx, v_inf, width=0.55, color="#475569", edgecolor="#222222", linewidth=0.5, label=r"Scope ($s=0$)", zorder=3)
+ax3.bar(ax_idx, v_con, bottom=v_inf, width=0.55, color=OI["orange"], edgecolor="#222222", linewidth=0.5, hatch="..", label=r"Conflict ($c=1$)", zorder=3)
+ax3.bar(ax_idx, v_ov, bottom=v_inf + v_con, width=0.55, color=OI["gold"], edgecolor="#222222", linewidth=0.5, label="Overlap", zorder=3)
+ax3.bar(ax_idx, v_ref, bottom=v_inf + v_con + v_ov, width=0.55, color=OI["green"], edgecolor="#222222", linewidth=0.5, label="Refines", zorder=3)
 
 tots = v_inf + v_con + v_ov + v_ref
 for i, t in enumerate(tots):
     ax3.text(i, t + 0.5, f"{t*1000:,.0f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
 ax3.set_xticks(ax_idx)
 ax3.set_xticklabels(["Ontology", "Keyword", "Untyped"], rotation=15, ha="center", fontsize=8.5)
-ax3.set_ylim(0, 27.5)
+ax3.set_ylim(0, 26.5)
 ax3.set_ylabel("False-equivalence count (thousands)")
 ax3.set_title("(c) False-equivalence error sources")
 qk.style_axes(ax3)
 ax3.grid(axis="x", visible=False)
-qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=8.5)
+qk.place_panel_top_legend(ax3, ncol=2, title_above=True, fontsize=8.5, columnspacing=0.6, handlelength=1.4)
 
 qk.export_figure(
     fig, OUT, "fig3", overleaf_pdf=OVERLEAF_PDF,

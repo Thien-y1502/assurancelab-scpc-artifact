@@ -1,8 +1,8 @@
-# Scope- and Conflict-Aware Semantic Crosswalks for Cybersecurity Requirements
+# Scope- and Conflict-Aware Semantic Crosswalks for Cybersecurity Requirements: Typed Relations, Formal Properties, and Finite Verification
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible IEEE manuscript artifact and Stage 5B verified figures for assurancelab-scpc-artifact.
+Reproducible artifact for scope- and conflict-aware semantic crosswalks over cybersecurity requirements.
 
 ## Repository Structure
 

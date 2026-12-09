@@ -33,7 +33,7 @@ cats = [
 ]
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.4, 3.25), gridspec_kw={"width_ratios": [1.05, 1.15]}, constrained_layout=True
+    1, 2, figsize=(7.80, 3.35), gridspec_kw={"width_ratios": [1.0, 1.22]}, constrained_layout=True
 )
 
 # Panel (a): Regime mix across Sparse/Base/Dense
@@ -46,30 +46,31 @@ for key, lbl, col, pat in cats:
 ax1.set_xticks(x1)
 ax1.set_xticklabels([r["group"] for r in reg_rows])
 ax1.set_ylim(0, 105)
+ax1.set_yticks([0, 25, 50, 75, 100])
 ax1.set_ylabel("Share of cases (%)")
 ax1.set_title("(a) SCPC relation mix by density")
 qk.style_axes(ax1)
 ax1.grid(axis="x", visible=False)
+qk.place_panel_top_legend(ax1, ncol=3, title_above=True, fontsize=8.5, columnspacing=0.6, handlelength=1.4)
 
 # Panel (b): Grouped comparison Enumerated (4,096) vs Simulated (30,000)
-xc = np.arange(len(cats))
-w = 0.36
+xc = np.arange(len(cats)) * 1.15
+w = 0.40
 enum_v = [float(enum_rows[0][k]) for k, *_ in cats]
 sim_v = [float(enum_rows[1][k]) for k, *_ in cats]
-ax2.bar(xc - w / 2, enum_v, width=w, color=OI["sky"], edgecolor="#222222", linewidth=0.5, label="Uniform enum. (N=4,096)", zorder=3)
-ax2.bar(xc + w / 2, sim_v, width=w, color=OI["blue"], edgecolor="#222222", linewidth=0.5, label="Simulated (N=30,000)", zorder=3)
+ax2.bar(xc - w / 2, enum_v, width=w, color=OI["sky"], edgecolor="#222222", linewidth=0.5, label=r"Uniform enum. ($N = 4{,}096$)", zorder=3)
+ax2.bar(xc + w / 2, sim_v, width=w, color="#475569", edgecolor="#222222", linewidth=0.5, label=r"Simulated ($N = 30{,}000$)", zorder=3)
 for i in range(len(cats)):
-    ax2.text(i - w / 2, enum_v[i] + 1.0, f"{enum_v[i]:.1f}", ha="center", va="bottom", fontsize=8.5)
-    ax2.text(i + w / 2, sim_v[i] + 1.0, f"{sim_v[i]:.1f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+    ax2.text(xc[i] - w / 2, enum_v[i] + 1.0, f"{enum_v[i]:.1f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+    ax2.text(xc[i] + w / 2, sim_v[i] + 1.0, f"{sim_v[i]:.1f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
 ax2.set_xticks(xc)
 ax2.set_xticklabels([lbl for _, lbl, *_ in cats], rotation=22, ha="right", fontsize=8.5)
-ax2.set_ylim(0, 52)
+ax2.set_ylim(0, 59)
 ax2.set_ylabel("Relation share (%)")
 ax2.set_title("(b) Enumeration vs. generator shares")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-
-qk.place_top_legend(fig, ncol=4, y=1.01, fontsize=8.5)
+qk.place_panel_top_legend(ax2, ncol=1, title_above=True, fontsize=8.5)
 
 qk.export_figure(
     fig, OUT, "fig4", overleaf_pdf=OVERLEAF_PDF,

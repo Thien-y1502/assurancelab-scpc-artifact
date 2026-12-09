@@ -1,7 +1,9 @@
 \documentclass[border=4pt]{standalone}
-\usepackage{tikz}
-\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
 \usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 
 \definecolor{oiBlue}{HTML}{0072B2}
@@ -28,40 +30,40 @@
     },
     term/.style={
         draw=#1, thick, rounded corners=3pt, fill=white,
-        minimum width=5.6cm, minimum height=0.88cm, align=center, inner sep=4pt
+        minimum width=6.4cm, text width=6.0cm, minimum height=0.95cm, align=center, inner sep=4pt
     },
     flow/.style={->, thick, line width=1.1pt},
     lbl/.style={font=\rmfamily\fontsize{9.5}{11}\selectfont, inner sep=1.5pt}
 ]
 
-\node[dec] (c) at (0, 7.6) {$c = 1$?};
-\node[dec] (s) at (0, 5.7) {$s = 1$?};
-\node[dec] (eq) at (0, 3.8) {$A = B$?};
-\node[dec] (sub) at (0, 1.9) {$A \subsetneq B$?};
-\node[dec] (ov) at (0, 0.0) {$A \cap B \neq \varnothing$?};
+\node[dec] (c)   at (0, 8.8) {$c = 1$?};
+\node[dec] (s)   at (0, 6.6) {$s = 1$?};
+\node[dec] (eq)  at (0, 4.4) {$A = B$?};
+\node[dec] (sub) at (0, 2.2) {$A \subsetneq B$?};
+\node[dec] (ov)  at (0, 0.0) {$A \cap B \neq \varnothing$?};
 
-\node[term=oiVerm, fill=fillVerm] (co) at (6.2, 7.6) {$\mathsf{conflicts}$ \quad (witness: \texttt{negated\_attribute})};
-\node[term=oiSlate, fill=fillSlate] (in1) at (6.2, 5.7) {$\mathsf{informative}$ \quad (witness: \texttt{scope\_mismatch})};
-\node[term=oiGreen, fill=fillGreen] (e) at (6.2, 3.8) {$\mathsf{equivalent}$ \quad (no non-equiv.\ witness $\bot$)};
-\node[term=oiBlue, fill=fillBlue] (re) at (6.2, 1.9) {$\mathsf{refines}$ \quad (witness: $B \setminus A$)};
-\node[term=oiAmber, fill=fillAmber] (o) at (6.2, 0.0) {$\mathsf{overlap}$ \quad (witness: $A \setminus B$)};
-\node[term=oiPurple, fill=fillPurple] (last) at (0, -1.9) {$\mathsf{informative}$ \quad (\texttt{no\_relation})};
+\node[term=oiVerm,   fill=fillVerm,   anchor=west] (co)   at (2.9, 8.8) {$\mathrm{conflicts}$ (witness: negated attribute)};
+\node[term=oiSlate,  fill=fillSlate,  anchor=west] (in1)  at (2.9, 6.6) {$\mathrm{informative}$ (witness: scope mismatch)};
+\node[term=oiGreen,  fill=fillGreen,  anchor=west] (e)    at (2.9, 4.4) {$\mathrm{equivalent}$ (no non-equiv.\ witness $\bot$)};
+\node[term=oiBlue,   fill=fillBlue,   anchor=west] (re)   at (2.9, 2.2) {$\mathrm{refines}$ (witness: $B \setminus A$)};
+\node[term=oiAmber,  fill=fillAmber,  anchor=west] (o)    at (2.9, 0.0) {$\mathrm{overlap}$ (witness: $A \setminus B$)};
+\node[term=oiPurple, fill=fillPurple]              (last) at (0, -2.2)  {$\mathrm{informative}$ (no relation)};
 
-% Strict Horizontal & Vertical Routing
-\draw[flow, oiVerm] (c.east) -- node[lbl, above] {yes} (co.west);
-\draw[flow, oiBlue] (c.south) -- node[lbl, left] {no} (s.north);
+% Strict Horizontal & Vertical Routing with clear label offsets
+\draw[flow, oiVerm]   (c.east) -- node[lbl, above=3pt] {yes} (co.west);
+\draw[flow, oiBlue]   (c.south) -- node[lbl, left=5pt] {no}  (s.north);
 
-\draw[flow, oiSlate] (s.east) -- node[lbl, above] {no} (in1.west);
-\draw[flow, oiBlue] (s.south) -- node[lbl, left] {yes} (eq.north);
+\draw[flow, oiSlate]  (s.east) -- node[lbl, above=3pt] {no}  (in1.west);
+\draw[flow, oiBlue]   (s.south) -- node[lbl, left=5pt] {yes} (eq.north);
 
-\draw[flow, oiGreen] (eq.east) -- node[lbl, above] {yes} (e.west);
-\draw[flow, oiBlue] (eq.south) -- node[lbl, left] {no} (sub.north);
+\draw[flow, oiGreen]  (eq.east) -- node[lbl, above=3pt] {yes} (e.west);
+\draw[flow, oiBlue]   (eq.south) -- node[lbl, left=5pt] {no}  (sub.north);
 
-\draw[flow, oiBlue] (sub.east) -- node[lbl, above] {yes} (re.west);
-\draw[flow, oiBlue] (sub.south) -- node[lbl, left] {no} (ov.north);
+\draw[flow, oiBlue]   (sub.east) -- node[lbl, above=3pt] {yes} (re.west);
+\draw[flow, oiBlue]   (sub.south) -- node[lbl, left=5pt] {no}  (ov.north);
 
-\draw[flow, oiAmber!90!black] (ov.east) -- node[lbl, above] {yes} (o.west);
-\draw[flow, oiPurple] (ov.south) -- node[lbl, left] {no} (last.north);
+\draw[flow, oiAmber!90!black] (ov.east) -- node[lbl, above=3pt] {yes} (o.west);
+\draw[flow, oiPurple] (ov.south) -- node[lbl, left=5pt] {no}  (last.north);
 
 \end{tikzpicture}
 \end{document}

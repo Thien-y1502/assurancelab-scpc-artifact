@@ -1,7 +1,9 @@
 \documentclass[border=4pt]{standalone}
-\usepackage{tikz}
-\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
 \usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
 
 \definecolor{oiBlue}{HTML}{0072B2}
@@ -26,18 +28,18 @@
         align=center, inner sep=6.5pt
     },
     flow/.style={->, thick, line width=1.15pt},
-    lbl/.style={font=\rmfamily\fontsize{9.5}{11}\selectfont, fill=white, inner sep=1.5pt}
+    lbl/.style={font=\rmfamily\fontsize{9.5}{11}\selectfont, inner sep=1.5pt}
 ]
 
 % Left Input Column
 \node[box=oiBlue, fill=fillBlue, minimum width=4.6cm, minimum height=1.35cm] (src) at (0, 3.1) {
     {\color{oiBlue}\textbf{Source Requirement $A$}}\\[2pt]
-    $\{\mathsf{auth}, \mathsf{fresh}\}$
+    $\{\mathrm{auth}, \mathrm{fresh}\}$
 };
 
 \node[box=oiBlue, fill=fillBlue, minimum width=4.6cm, minimum height=1.35cm] (tgt) at (0, 0.9) {
     {\color{oiBlue}\textbf{Target Requirement $B$}}\\[2pt]
-    $\{\mathsf{auth}, \mathsf{fresh}, \mathsf{integrity}\}$
+    $\{\mathrm{auth}, \mathrm{fresh}, \mathrm{integrity}\}$
 };
 
 % Center Guard Evaluation
@@ -47,20 +49,20 @@
     2.\ Scope compatible ($s = 1$)?
 };
 
-% Right Output Column (3 Outcomes for identical attribute sets)
-\node[box=oiGreen, fill=fillGreen, minimum width=7.4cm, minimum height=1.25cm] (out1) at (13.8, 3.85) {
+% Right Output Column (strictly uniform width, height & aligned left/right edges)
+\node[box=oiGreen, fill=fillGreen, minimum width=8.2cm, text width=7.7cm, minimum height=1.55cm, anchor=west] (out1) at (9.4, 3.85) {
     {\color{oiGreen}\textbf{Compatible, Conflict-Free ($s=1, c=0$)}}\\[2pt]
-    $A \subsetneq B \Rightarrow \mathsf{refines}$ \;(if $A=B \Rightarrow \mathsf{equivalent}$)
+    $A \subsetneq B \Rightarrow \mathrm{refines}$ (if $A = B \Rightarrow \mathrm{equivalent}$)
 };
 
-\node[box=oiPurple, fill=fillPurple, minimum width=7.4cm, minimum height=1.25cm] (out2) at (13.8, 2.0) {
+\node[box=oiPurple, fill=fillPurple, minimum width=8.2cm, text width=7.7cm, minimum height=1.55cm, anchor=west] (out2) at (9.4, 2.0) {
     {\color{oiPurple!80!black}\textbf{Incompatible Scope ($s=0, c=0$)}}\\[2pt]
-    Withholds equiv.\ $\Rightarrow \mathsf{informative}$ (\texttt{scope\_mismatch})
+    Withholds equiv.\ $\Rightarrow \mathrm{informative}$ (scope mismatch)
 };
 
-\node[box=oiVerm, fill=fillVerm, minimum width=7.4cm, minimum height=1.25cm] (out3) at (13.8, 0.15) {
+\node[box=oiVerm, fill=fillVerm, minimum width=8.2cm, text width=7.7cm, minimum height=1.55cm, anchor=west] (out3) at (9.4, 0.15) {
     {\color{oiVerm}\textbf{Declared Conflict ($c=1$)}}\\[2pt]
-    Overrides sets \& scope $\Rightarrow \mathsf{conflicts}$ (\texttt{negated\_attribute})
+    Overrides sets \& scope $\Rightarrow \mathrm{conflicts}$ (negated attr.)
 };
 
 % Strict Orthogonal Arrows

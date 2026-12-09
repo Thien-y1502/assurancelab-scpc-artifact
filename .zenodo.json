@@ -1,6 +1,6 @@
 {
-  "title": "Scope- and Conflict-Aware Semantic Crosswalks for Cybersecurity Requirements: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducible IEEE manuscript artifact and Stage 5B verified figures for assurancelab-scpc-artifact.",
+  "title": "Scope- and Conflict-Aware Semantic Crosswalks for Cybersecurity Requirements: Typed Relations, Formal Properties, and Finite Verification: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Reproducible artifact for scope- and conflict-aware semantic crosswalks over cybersecurity requirements.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
