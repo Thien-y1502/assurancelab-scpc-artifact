@@ -1,16 +1,13 @@
 {
   "title": "Scope- and Conflict-Aware Semantic Crosswalks for Cybersecurity Requirements: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Typed semantic crosswalk calculus, 4096-tuple and k=7 scaling enumeration, guard-noise sweeps, and V2 vector figures",
+  "description": "Reproducible IEEE manuscript artifact and Stage 5B verified figures for assurancelab-scpc-artifact.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "semantic-crosswalk",
-    "cybersecurity-requirements",
-    "formal-semantics",
-    "compliance",
-    "reproducibility"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {

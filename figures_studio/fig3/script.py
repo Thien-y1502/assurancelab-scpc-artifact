@@ -70,12 +70,11 @@ for i in range(len(prows)):
     ax2.text(i, raw_cov[i] + 1.8, f"{cor_cov[i]:.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=OI["blue"])
 ax2.set_xticks(mx)
 ax2.set_xticklabels(["SCPC", "Exact", "Ontology", "Keyword", "Untyped"], rotation=26, ha="right", fontsize=8.5)
-ax2.set_ylim(0, 128)
+ax2.set_ylim(0, 112)
 ax2.set_ylabel("Share of all 30,000 cases (%)")
 ax2.set_title("(b) Correct vs. raw coverage")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-ax2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.5)
 
 # Panel (c): False-Equivalence Error Anatomy (3 permissive comparators)
 ax3 = axes[2]
@@ -100,7 +99,7 @@ ax3.set_ylabel("False-equivalence count (thousands)")
 ax3.set_title("(c) False-equivalence error sources")
 qk.style_axes(ax3)
 ax3.grid(axis="x", visible=False)
-ax3.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.5)
+qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=8.5)
 
 qk.export_figure(
     fig, OUT, "fig3", overleaf_pdf=OVERLEAF_PDF,

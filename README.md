@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Typed semantic crosswalk calculus, 4096-tuple and k=7 scaling enumeration, guard-noise sweeps, and V2 vector figures
+Reproducible IEEE manuscript artifact and Stage 5B verified figures for assurancelab-scpc-artifact.
 
 ## Repository Structure
 

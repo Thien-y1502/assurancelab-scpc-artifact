@@ -50,12 +50,6 @@ ax1.set_ylabel("Non-informative coverage (%)")
 ax1.set_title("(a) Coverage across densities")
 qk.style_axes(ax1)
 
-h1, l1 = ax1.get_legend_handles_labels()
-fig.legend(
-    h1, l1, loc="outside upper center", ncol=3, frameon=False,
-    columnspacing=0.9, handletextpad=0.35, fontsize=8.5,
-)
-
 # Panel (b): Seed-by-density SCPC coverage stability
 sstyles = [
     ("101", OI["blue"], "-", "o"),
@@ -76,7 +70,7 @@ ax2.set_xlabel("Density regime (2,000 cases/seed)")
 ax2.set_ylabel("SCPC coverage (%)")
 ax2.set_title("(b) Seed-block SCPC stability")
 qk.style_axes(ax2)
-ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.5)
+qk.place_top_legend(fig, ncol=5, y=1.01, fontsize=8.5)
 
 qk.export_figure(
     fig, OUT, "fig5", overleaf_pdf=OVERLEAF_PDF,

@@ -63,18 +63,13 @@ for i in range(len(cats)):
     ax2.text(i + w / 2, sim_v[i] + 1.0, f"{sim_v[i]:.1f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
 ax2.set_xticks(xc)
 ax2.set_xticklabels([lbl for _, lbl, *_ in cats], rotation=22, ha="right", fontsize=8.5)
-ax2.set_ylim(0, 59)
+ax2.set_ylim(0, 52)
 ax2.set_ylabel("Relation share (%)")
 ax2.set_title("(b) Enumeration vs. generator shares")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-ax2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.5)
 
-h1, l1 = ax1.get_legend_handles_labels()
-fig.legend(
-    h1, l1, loc="outside upper center", ncol=5, frameon=False,
-    columnspacing=0.9, handletextpad=0.35, fontsize=8.5,
-)
+qk.place_top_legend(fig, ncol=4, y=1.01, fontsize=8.5)
 
 qk.export_figure(
     fig, OUT, "fig4", overleaf_pdf=OVERLEAF_PDF,
